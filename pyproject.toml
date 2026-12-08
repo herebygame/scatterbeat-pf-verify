@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scatterbeat-pf-verify"
+version = "0.1.0"
+description = "Local verification tools for Scatterbeat provably fair math files"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "zstandard>=0.22.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.scripts]
+scatterbeat-pf-verify = "scatterbeat_pf_verify.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["scatterbeat_pf_verify*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
